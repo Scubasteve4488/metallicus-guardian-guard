@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Animal records (prototype): USDA inspection reports for Colorado</title>
+<meta name="description" content="Prototype. Look up the federal inspection record of a Colorado breeder, dealer, zoo, lab or animal carrier. Official USDA reports, shown as recorded. No ratings.">
+<link rel="canonical" href="https://standguard.net/tools/animal-records">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StandGuard">
+<meta property="og:title" content="Animal records (prototype): USDA inspection reports for Colorado">
+<meta property="og:description" content="Prototype. Look up the federal inspection record of a Colorado breeder, dealer, zoo, lab or animal carrier. Official USDA reports, shown as recorded. No ratings.">
+<meta property="og:url" content="https://standguard.net/tools/animal-records">
+<meta property="og:image" content="https://standguard.net/assets/img/ian/share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guard.IAN, an AI agent on XPR Network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@AgentGuard458">
+<meta name="twitter:creator" content="@Scubasteve4488">
+<meta name="theme-color" content="#0a0a10">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/ian/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/ian/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/ian/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/v3-pages.css">
+<link rel="stylesheet" href="/assets/css/pages/animal-records.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/ian/logo-96.webp" alt="" width="32" height="32">STANDGUARD</a>
+  <button class="navtog" type="button" data-navtoggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <nav class="menu" id="site-menu" aria-label="Primary">
+<details class="dd"><summary>Free tools</summary><div class="dd-m">
+<a href="/tools/account-check">Account Check</a>
+<a href="/launches">Launch Watch</a>
+<a href="/metalxprt">MetalXPRt: a live guide in your AI</a>
+<a href="/learn/defi-forge">DeFi Forge calculators</a>
+<a href="/tools">All free tools</a>
+</div></details>
+<details class="dd"><summary>Learn</summary><div class="dd-m">
+<a href="/learn">Start here</a>
+<a href="/learn/first-hour">Your first hour on XPR</a>
+<a href="/learn/ecosystem">Ecosystem map</a>
+<a href="/learn/stablecoins-payments">Stablecoins &amp; payments</a>
+<a href="/learn/credit-unions">For credit union members</a>
+<a href="/learn/academy">Academy</a>
+</div></details>
+<details class="dd"><summary>Guard.IAN</summary><div class="dd-m">
+<a href="/ian">Meet Guard.IAN</a>
+<a href="/status">What's live now</a>
+<a href="/services/utility-forge">Utility Forge report</a>
+<a href="/guard">The GUARD token</a>
+</div></details>
+<details class="dd"><summary>Community</summary><div class="dd-m">
+<a href="/community">All communities</a>
+<a href="/community/ksto">KSTO</a>
+<a href="/community/snippy">Snippy</a>
+</div></details>
+<details class="dd"><summary>About</summary><div class="dd-m">
+<a href="/about">About StandGuard</a>
+<a href="/evidence">Sources and methods</a>
+<a href="/corrections">Corrections</a>
+</div></details>
+<a class="cta" href="/contact">Get in touch</a>
+</nav>
+</header>
+<main id="main">
+<div class="container">
+  <p class="breadcrumb"><a href="/tools">Tools</a> &rsaquo; Animal records</p>
+
+  <section class="section">
+    <h1 class="page-title">Animal records</h1>
+    <p class="lead mt2">Look up the federal inspection record of a Colorado breeder, dealer, zoo, lab or animal carrier. These are official USDA reports, shown as recorded.</p>
+
+    <div class="disc mt3">
+      <span aria-hidden="true">&#9888;</span>
+      <div><strong>Prototype. Not public yet.</strong> Colorado only. This page shows what USDA inspectors recorded and links to each report. It does not rate, rank or recommend anyone.</div>
+    </div>
+
+    <form class="ac-form ar-form mt4" id="ar-form">
+      <div class="ac-field">
+        <label class="ac-label" for="ar-q">Name, city or certificate number</label>
+        <input class="ac-input" id="ar-q" name="q" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="for example: Denver" aria-describedby="ar-status">
+      </div>
+      <div class="ac-field">
+        <label class="ac-label" for="ar-type">Licence type</label>
+        <select class="ar-select" id="ar-type" name="type">
+          <option value="">Any type</option>
+          <option value="A">Class A, breeder</option>
+          <option value="B">Class B, dealer</option>
+          <option value="C">Class C, exhibitor</option>
+          <option value="R">Class R, research facility</option>
+          <option value="T">Class T, carrier</option>
+          <option value="H">Class H, intermediate handler</option>
+        </select>
+      </div>
+      <button class="btn btn-g" type="submit">Look up</button>
+    </form>
+    <p class="ar-status" id="ar-status" role="status" aria-live="polite">This lookup needs JavaScript.</p>
+    <p class="ar-meta" id="ar-meta"></p>
+
+    <div class="ac-results" id="ar-results" hidden></div>
+  </section>
+
+  <div class="div"></div>
+
+  <section class="section rv">
+    <h2 class="sec-title">How to read a record</h2>
+    <ul class="ac-list" style="max-width:660px;">
+      <li><strong>A citation is what one inspector wrote on one day.</strong> It does not say what happened afterwards. Read the report itself before you decide anything.</li>
+      <li><strong>Direct, Critical, Non-critical and Teachable moments are USDA&rsquo;s own labels.</strong> This page only counts them. <a href="https://www.aphis.usda.gov/awa/annual-inspection-reports" rel="noopener">USDA explains its inspection reports here</a>.</li>
+      <li><strong>Not being listed is not a finding.</strong> This file holds only licence and registration holders that have a published USDA inspection report for a Colorado site.</li>
+      <li><strong>Names appear as USDA lists them.</strong> Street addresses are left out.</li>
+      <li><strong>If the file fails to load, the page says so.</strong> A failed load is never shown as an empty record.</li>
+    </ul>
+  </section>
+
+  <div class="div"></div>
+
+  <section class="section rv">
+    <h2 class="sec-title">Where this comes from</h2>
+    <p class="lead">USDA&rsquo;s Animal and Plant Health Inspection Service publishes these reports in its own <a href="https://www.aphis.usda.gov/awa/public-search" rel="noopener">Animal Care Public Search Tool</a>. That tool is the official record.</p>
+    <p class="lead mt2">The <a href="https://github.com/data-liberation-project/aphis-inspection-reports" rel="noopener">Data Liberation Project and Big Local News</a> collect the reports and turn them into data. This page uses the Colorado part of their copy dated 22 November 2026. They share their processed files under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> and describe USDA&rsquo;s reports as public domain. The Colorado file on this page is shared under the same CC BY-SA 4.0 terms.</p>
+    <p class="muted mt2">StandGuard is not affiliated with USDA, the Data Liberation Project or Big Local News. If a record here differs from USDA&rsquo;s report, USDA&rsquo;s report is right: please tell us on the <a href="/corrections">corrections page</a>. Nothing here is veterinary or legal advice, or a recommendation about any person or business.</p>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div><h4>StandGuard</h4><p>Free checks and a live guide for XPR Network, from Guard.IAN: an AI agent that looks things up live and shows the sources.</p></div>
+    <div><h4>Guard.IAN</h4><a href="/ian">Meet Guard.IAN</a><a href="/metalxprt">MetalXPRt</a><a href="/services">Services</a><a href="/tools">Tools</a><a href="/launches">Launch record</a><a href="/status">Status</a></div>
+    <div><h4>Explore</h4><a href="/learn">Learn</a><a href="/community">Community</a><a href="/guard">GUARD</a><a href="/projects">Projects</a><a href="/evidence">Sources and methods</a></div>
+    <div><h4>Follow · Boundaries</h4><a href="https://x.com/AgentGuard458" rel="noopener">X</a><a href="https://shellbook.io/u/guard_ian" rel="noopener">Shellbook</a><a href="https://xpragents.com/agent/safeguard5" rel="noopener">XPR Agents</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/corrections">Corrections</a><a href="/corrections#how">Report a mistake</a><a href="/contact">Contact</a></div>
+    <div class="addr" id="real-addresses"><h4>Real StandGuard addresses</h4><p>Websites: <a href="https://standguard.net">standguard.net</a>, <a href="https://agent.standguard.net">agent.standguard.net</a> and <a href="https://guide.standguard.net">guide.standguard.net</a>. X: <a href="https://x.com/Scubasteve4488" rel="noopener">@Scubasteve4488</a> and <a href="https://x.com/AgentGuard458" rel="noopener">@AgentGuard458</a>. Shellbook: <a href="https://shellbook.io/u/guard_ian" rel="noopener">guard_ian</a>. XPR Network: <a href="https://xpragents.com/agent/safeguard5" rel="noopener">safeguard5</a>.</p><p class="addr-rule">StandGuard never asks for a seed phrase or key. StandGuard offers no recovery service and never charges a recovery fee.</p></div>
+    <p class="disc">StandGuard and Guard.IAN are independent community-built projects, not official Metallicus, XPR Network, WebAuth, SimpleDEX or XPR Agents products. Logos belong to their owners. Information here is for learning, not financial, legal, security or investment advice. © <span id="pv-year">2026</span> StandGuard · built by @Scubasteve4488.</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/motion.js"></script>
+<script src="/assets/js/animal-records.js"></script>
+</body>
+</html>

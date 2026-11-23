@@ -1,0 +1,20 @@
+/* Animal records prototype (2026-11-23). Reuses the account-check form and block styles from site.css. */
+.ar-form{max-width:680px;}
+.ar-select{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.6rem .8rem;border-radius:8px;font-size:.9rem;width:100%;}
+.ar-select:focus{outline:none;border-color:rgba(139,92,246,0.6);}
+.ar-status{font-size:.86rem;color:var(--text2);margin-top:.9rem;}
+.ar-meta{font-size:.78rem;color:var(--text3);margin-top:.4rem;}
+.ar-item h3{font-family:inherit;font-size:1rem;letter-spacing:0;margin-bottom:.25rem;color:var(--text);}
+.ar-sub{font-size:.8rem;color:var(--text3);margin-bottom:.6rem;}
+.ar-line{font-size:.88rem;color:var(--text2);margin-bottom:.35rem;}
+.ar-more{margin-top:.6rem;}
+.ar-more summary{cursor:pointer;color:var(--pur-g);font-size:.86rem;padding:.35rem 0;}
+.ar-insps{list-style:none;margin-top:.5rem;}
+.ar-insp{border-top:1px solid var(--border);padding:.7rem 0;font-size:.84rem;color:var(--text2);}
+.ar-insp-h{color:var(--text);font-weight:600;}
+.ar-insp-c,.ar-insp-s{margin-top:.25rem;}
+.ar-cit{margin:.4rem 0 0 1.1rem;}
+.ar-cit li{margin-bottom:.2rem;}
+.ar-insp-l{margin-top:.35rem;}
+.ar-insp-l a{color:var(--pur-g);}
+.ar-morebtn{margin-top:.5rem;}
