@@ -5,6 +5,8 @@ name: Weekly live checks
 #      already checked on every push by site-checks.yml (check-site.mjs / check-site.py).
 #   2. pa11y-ci opens every page in the live sitemap and checks it for accessibility faults
 #      (HTML_CodeSniffer + axe, WCAG 2 AA). Config: checks/pa11yci.json (checks/ is not deployed).
+#      axe results that axe itself marks "needs review" count as warnings, not failures
+#      (pa11y's levelCapWhenNeedsReview; its default would fail them).
 # Nothing runs on Tim's PC. A failed scheduled run emails the repository owner.
 #
 # Pins: actions by full commit SHA (checkout/setup-node are the same ones site-checks.yml uses);
@@ -34,14 +36,19 @@ jobs:
       - name: lychee (outside links in every committed page)
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          # --root-dir lets lychee read the site's own /links; --scheme then skips them (site-checks.yml
+          # owns those). 403 is accepted: help-centre, government and social sites refuse automated
+          # checkers, which is not a dead link. x.com refuses every checker, so it is not checked.
           args: >-
             --no-progress
+            --root-dir ${{ github.workspace }}
             --exclude-path legacy
             --exclude-path docs
+            --exclude '^https://(x|twitter)\.com/'
             --max-concurrency 4
             --max-retries 3
             --timeout 30
-            --accept '200..=299,429'
+            --accept '200..=299,403,429'
             --scheme https
             --scheme http
             -- './**/*.html'
