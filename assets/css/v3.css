@@ -405,9 +405,10 @@ img.brand-mark.cs-xpr{padding:33.333%!important}
 ::selection{background:rgba(242,194,91,.35);color:#fff}
 
 /* ---- Accessibility pass, existing tokens only (2026-11-09; MASTER-standguard SG-35..38, audit C4/C5) ---- */
-/* Links in running text are underlined, not shown by colour alone (WCAG 1.4.1, audit H8). Buttons and cards have a class. */
-main :is(p,li,dd,td,figcaption,blockquote) a:not([class]):not([role]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-main :is(p,li,dd,td,figcaption,blockquote) a:not([class]):not([role]):hover{text-decoration-thickness:2px}
+/* Links in running text are underlined, not shown by colour alone (WCAG 1.4.1, audit H8). Buttons and cards have a class.
+   Note boxes (.disc/.warn/.info/.attn) keep their text in a div, so they are listed too (2026-12-25, axe link-in-text-block). */
+main :is(p,li,dd,td,figcaption,blockquote) a:not([class]):not([role]),main :is(.disc,.warn,.info,.attn)>div a:not([class]):not([role]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+main :is(p,li,dd,td,figcaption,blockquote) a:not([class]):not([role]):hover,main :is(.disc,.warn,.info,.attn)>div a:not([class]):not([role]):hover{text-decoration-thickness:2px}
 /* Inputs at 16px or more, so iPhone Safari doesn't zoom (audit M11) */
 :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),select,textarea){font-size:max(16px,1rem)}
 /* The menu group holding the current page is marked (audit L1) */

@@ -1,0 +1,9 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["axe", "htmlcs"],
+    "levelCapWhenNeedsReview": "warning",
+    "timeout": 60000,
+    "concurrency": 1
+  }
+}
