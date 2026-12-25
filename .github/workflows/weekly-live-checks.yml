@@ -39,12 +39,16 @@ jobs:
           # --root-dir lets lychee read the site's own /links; --scheme then skips them (site-checks.yml
           # owns those). 403 is accepted: help-centre, government and social sites refuse automated
           # checkers, which is not a dead link. x.com refuses every checker, so it is not checked.
+          # consumer.ftc.gov answers 404 to lychee on these runners even for its current articles
+          # (2026-12-25: the article that ftc.gov/cryptocurrency 301s to came back 404 here), so it is
+          # not checked either; its links on learn/credit-unions are checked by hand.
           args: >-
             --no-progress
             --root-dir ${{ github.workspace }}
             --exclude-path legacy
             --exclude-path docs
             --exclude '^https://(x|twitter)\.com/'
+            --exclude '^https://(www\.)?consumer\.ftc\.gov/'
             --max-concurrency 4
             --max-retries 3
             --timeout 30
