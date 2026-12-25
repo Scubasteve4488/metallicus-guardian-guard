@@ -1,0 +1,68 @@
+name: Weekly live checks
+
+# Open-source sweep item 8 (Tim's yes 2026-12-24: "just do all of 8 i guess"). Once a week:
+#   1. lychee checks every OUTSIDE link in the committed pages. Inside links, anchors and assets are
+#      already checked on every push by site-checks.yml (check-site.mjs / check-site.py).
+#   2. pa11y-ci opens every page in the live sitemap and checks it for accessibility faults
+#      (HTML_CodeSniffer + axe, WCAG 2 AA). Config: checks/pa11yci.json (checks/ is not deployed).
+# Nothing runs on Tim's PC. A failed scheduled run emails the repository owner.
+#
+# Pins: actions by full commit SHA (checkout/setup-node are the same ones site-checks.yml uses);
+# lychee-action v2.9.0 pulls lychee v0.24.2; pa11y-ci 5.0.0, with every package it pulls taken as
+# npm had it on 2026-12-10 (14 days before this file was written).
+# GitHub turns scheduled runs off after 60 days with no commits to the repository; re-enable on the
+# Actions tab, or run it by hand there (workflow_dispatch).
+
+on:
+  schedule:
+    - cron: '17 14 * * 1' # Mondays 14:17 UTC (07:17 Mountain)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/weekly-live-checks.yml'
+      - 'checks/pa11yci.json'
+
+permissions:
+  contents: read
+
+jobs:
+  outside-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: lychee (outside links in every committed page)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --exclude-path legacy
+            --exclude-path docs
+            --max-concurrency 4
+            --max-retries 3
+            --timeout 30
+            --accept '200..=299,429'
+            --scheme https
+            --scheme http
+            -- './**/*.html'
+          fail: true
+
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+
+      # Ubuntu 23.10+ stops Puppeteer's downloaded Chrome from using its sandbox (Puppeteer docs,
+      # "Issues with AppArmor on Ubuntu"). Chromium's own fix, option 1, on this throwaway runner:
+      # https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md
+      - name: Let Chrome keep its sandbox
+        run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+
+      - name: pa11y-ci (every page in the live sitemap)
+        env:
+          npm_config_before: '2026-12-10'
+        run: npx --yes pa11y-ci@5.0.0 --config checks/pa11yci.json --sitemap https://standguard.net/sitemap.xml
